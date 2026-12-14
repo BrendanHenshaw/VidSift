@@ -1,11 +1,12 @@
 import { Outlet } from "react-router";
+import "../index.css"
 
 export default function Layout() {
   return (
     <div className="min-h-screen bg-zinc-950 text-white flex flex-col">
       <header className="border-b border-zinc-800">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <h1 className="text-2xl font-bold text-red-500">
+          <h1 className="text-2xl font-bold text-purple-500">
             VidSift
           </h1>
 

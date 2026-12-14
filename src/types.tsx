@@ -34,9 +34,9 @@ export interface Movie {
     synopsis: string
     genre: Genre
     director: Director
-    rating: Rating
-    runtime: number
+    audienceRating: Rating
+    runTime: number
     releaseDate: string
     imageUrl: string
-    reviews?: Review[]
+    criticReviews: Review[]
 }
