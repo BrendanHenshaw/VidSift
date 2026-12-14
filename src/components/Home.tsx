@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react"
 import type { Movie } from "../types" // import type definitions
-import { Link } from "react-router/internal/react-server-client"
+import MovieCard from "./MovieCard";
+import "../index.css"
+//import { Link } from "react-router";
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[] | null>(null)
@@ -21,15 +23,11 @@ export default function Home() {
     return (
         <>        
             <h1 className="text-4xl pb-4">Movies</h1>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6">
             {movies.map((movie) => (
-                <div key={movie.id} className="mb-4">
-                    <h2 className="text-2xl pb-2">{movie.title}</h2>
-                    <p>{movie.synopsis}</p>
-                    <p>Genre: {movie.genre.title}</p>
-                    <p>Director: {movie.director.name}</p>
-                    <p><Link to={`/vidsift/${movie.id}`} className="text-blue-500">View</Link></p>
-                </div>
-            ))}        
+                <MovieCard key={movie.id} movie={movie} />
+            ))}     
+            </div>
         </>
   )
 }
